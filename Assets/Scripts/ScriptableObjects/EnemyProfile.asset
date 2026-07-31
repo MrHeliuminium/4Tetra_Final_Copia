@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: badd2542f9db4964f82bdf0e0869bc50, type: 3}
   m_Name: EnemyProfile
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProfile
-  enemyName: 
+  enemyName: Regular Undead
   enemyType: 0
-  enemySpeed: 0
-  healthMax: 0
-  enemyPrefab: {fileID: 0}
+  enemySpeed: 5
+  healthMax: 20
+  enemyPrefab: {fileID: 2757795638785399911, guid: 4bf3cd2c3e4db41409e8edcdc30ee3e5, type: 3}
