@@ -20,11 +20,32 @@ public class EnemyController : MonoBehaviour //Se definen los comportamientos de
         playerPosition = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
-    public void Update()
+    // Change from Update to FixedUpdate for Physics operations
+    public void FixedUpdate()
     {
-        Vector3 destino = Vector3.MoveTowards(transform.position, playerPosition.position, profile.enemySpeed * Time.fixedDeltaTime);
+        if (playerPosition == null) return;
 
-        enemyRigidbody.MovePosition(destino);
+        // 1. Calculate the direction vector toward the player
+        Vector3 direction = playerPosition.position - transform.position;
+
+        // 2. Clear the Y axis so the enemy doesn't try to fly or tilt
+        direction.y = 0f;
+
+        // 3. Normalize the vector so the speed is consistent regardless of distance
+        Vector3 movementDirection = direction.normalized;
+
+        // 4. Set velocity directly on the X and Z axes, keeping existing gravity/Y velocity
+        enemyRigidbody.linearVelocity = new Vector3(
+            movementDirection.x * profile.enemySpeed,
+            enemyRigidbody.linearVelocity.y,
+            movementDirection.z * profile.enemySpeed
+        );
+
+        // 5. Optional: Make the enemy rotate to look at the player
+        if (movementDirection != Vector3.zero)
+        {
+            transform.forward = movementDirection;
+        }
     }
 
     void InitializeEnemy()
