@@ -7,6 +7,8 @@ public class EnemyProfile : ScriptableObject //Se declaran los enemigos y sus es
     public EnemyType enemyType;
     public float enemySpeed;
     public int healthMax;
+    public int enemyDamage;
+    public float attackCooldown = 1.5f;
     public GameObject enemyPrefab;
 }
 

@@ -6,6 +6,8 @@ public class EnemyController : MonoBehaviour
     protected int healthCurrent; // Changed to protected so child classes can see it
     protected Rigidbody enemyRigidbody;
     protected Transform playerPosition;
+    [Header("Attack Tracking")]
+    private float nextAttackTime;
 
     public void Start()
     {
@@ -43,5 +45,40 @@ public class EnemyController : MonoBehaviour
         if (profile == null) return;
         healthCurrent = profile.healthMax;
         gameObject.name = profile.enemyName;
+    }
+
+    // Automatically triggered by Unity's physics engine when colliders touch
+    private void OnCollisionEnter(Collision collision)
+    {
+        TryAttackPlayer(collision.gameObject);
+    }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        TryAttackPlayer(collision.gameObject);
+    }
+
+    private void TryAttackPlayer(GameObject target)
+    {
+        // 1. Verify the target is the player and the profile asset exists
+        if (target.CompareTag("Player") && profile != null)
+        {
+            // 2. Check if the internal engine clock has passed this enemy's individual cooldown threshold
+            if (Time.time >= nextAttackTime)
+            {
+                PlayerHealth playerHealth = target.GetComponent<PlayerHealth>();
+
+                if (playerHealth != null)
+                {
+                    // 3. Deal the damage
+                    playerHealth.TakeDamage(profile.enemyDamage);
+
+                    // 4. Set the timestamp for the next allowed attack loop
+                    nextAttackTime = Time.time + profile.attackCooldown;
+
+                    Debug.Log($"{profile.enemyName} bit the player! Next attack in {profile.attackCooldown}s.");
+                }
+            }
+        }
     }
 }
