@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 8879884003905786204}
   - component: {fileID: 7889103533366941201}
   - component: {fileID: 2340686231000222811}
-  - component: {fileID: 8173876068200500696}
   - component: {fileID: 7341000456882960822}
+  - component: {fileID: -5491277603050825836}
   m_Layer: 0
   m_Name: Undead_Regular
   m_TagString: Untagged
@@ -114,21 +114,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8173876068200500696
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4071918830296514743}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4ffaf8424f312644d98c53dc3368886c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  profile: {fileID: 11400000, guid: 979724140dd357e46917e8acd2cd3976, type: 2}
-  enemyRigidbody: {fileID: 7341000456882960822}
-  playerPosition: {fileID: 0}
 --- !u!54 &7341000456882960822
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -156,3 +141,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!114 &-5491277603050825836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4071918830296514743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a63d2b9d4f704241ace25c468cbd650, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RegularController
+  profile: {fileID: 11400000, guid: 979724140dd357e46917e8acd2cd3976, type: 2}
