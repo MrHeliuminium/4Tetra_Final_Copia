@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dfa7b71659fbfe4c85556c177ed2f88, type: 3}
+  m_Name: Wave_02_Normal
+  m_EditorClassIdentifier: Assembly-CSharp::WaveConfig
+  waveName: Normal
+  hordeMax: 30
+  spawnFrecuency: 1
+  difficulty: 1
+  allowedEnemies:
+  - {fileID: 11400000, guid: 979724140dd357e46917e8acd2cd3976, type: 2}
+  - {fileID: 11400000, guid: 797990d14ec3ef54d96e95a6fe4de44f, type: 2}
+  - {fileID: 11400000, guid: 7d04bb651190060438d26ab7583d2aa0, type: 2}

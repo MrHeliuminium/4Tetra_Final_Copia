@@ -16,4 +16,6 @@ MonoBehaviour:
   enemyType: 4
   enemySpeed: 12
   healthMax: 55
+  enemyDamage: 20
+  attackCooldown: 1.5
   enemyPrefab: {fileID: 4071918830296514743, guid: 1331a66ba03ab5e439033c750b8104fd, type: 3}

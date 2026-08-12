@@ -3,9 +3,10 @@ using UnityEngine;
 public class EnemyController : MonoBehaviour
 {
     public EnemyProfile profile;
-    protected int healthCurrent; // Changed to protected so child classes can see it
+    protected int healthCurrent;
     protected Rigidbody enemyRigidbody;
     protected Transform playerPosition;
+
     [Header("Attack Tracking")]
     private float nextAttackTime;
 
@@ -16,13 +17,11 @@ public class EnemyController : MonoBehaviour
         playerPosition = GameObject.FindGameObjectWithTag("Player").transform;
     }
 
-    // "virtual" allows child scripts to change this behavior
     protected virtual void FixedUpdate()
     {
         MoveTowardsPlayer();
     }
 
-    // Move the base movement logic into its own reusable function
     protected void MoveTowardsPlayer()
     {
         if (playerPosition == null) return;
@@ -47,15 +46,43 @@ public class EnemyController : MonoBehaviour
         gameObject.name = profile.enemyName;
     }
 
-    // Automatically triggered by Unity's physics engine when colliders touch
-    private void OnCollisionEnter(Collision collision)
+    // --- DAMAGE AND LIFECYCLE MANAGEMENT METHODS ---
+
+    public void TakeDamage(int damageAmount)
     {
-        TryAttackPlayer(collision.gameObject);
+        healthCurrent -= damageAmount;
+        Debug.Log($"{gameObject.name} took {damageAmount} damage! Current HP: {healthCurrent}");
+
+        if (healthCurrent <= 0)
+        {
+            Die();
+        }
     }
 
-    private void OnCollisionStay(Collision collision)
+    protected virtual void Die()
     {
-        TryAttackPlayer(collision.gameObject);
+        Debug.Log($"{gameObject.name} has been eliminated!");
+
+        if (GameDirector.Instance != null)
+        {
+            GameDirector.Instance.RegisterEnemyKilled();
+        }
+
+        Destroy(gameObject);
+    }
+
+    // --- PHYSICAL COLLISION LOGIC ---
+
+    // Automatically triggered by Unity when the player overlaps the zombie's hitbox radius
+    private void OnTriggerEnter(Collider other)
+    {
+        TryAttackPlayer(other.gameObject);
+    }
+
+    // Automatically triggered every frame the zombie stays overlapping the player's space
+    private void OnTriggerStay(Collider other)
+    {
+        TryAttackPlayer(other.gameObject);
     }
 
     private void TryAttackPlayer(GameObject target)

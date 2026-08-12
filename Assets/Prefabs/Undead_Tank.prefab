@@ -108,11 +108,11 @@ SphereCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.8
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &8173876068200500696
 MonoBehaviour:
@@ -127,8 +127,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   profile: {fileID: 11400000, guid: 979724140dd357e46917e8acd2cd3976, type: 2}
-  enemyRigidbody: {fileID: 7341000456882960822}
-  playerPosition: {fileID: 0}
 --- !u!54 &7341000456882960822
 Rigidbody:
   m_ObjectHideFlags: 0

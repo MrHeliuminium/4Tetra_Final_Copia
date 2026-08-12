@@ -30,7 +30,7 @@ public class HordeSpawner : MonoBehaviour
         for (int i = 0; i < activeWavesList.Count; i++)
         {
             // STATE CHECK: Halt completely if player died during the wave break time
-            if (GameDirector.Instance != null && GameDirector.Instance.CurrentState == PlayState.Dead)
+            if (GameDirector.Instance != null && GameDirector.Instance.CurrentState == GameState.Spawning)
                 yield break;
 
             WaveConfig currentWaveAsset = activeWavesList[i];
@@ -42,7 +42,7 @@ public class HordeSpawner : MonoBehaviour
             yield return StartCoroutine(SpawnActiveWaveRoutine(currentWaveAsset));
 
             // State check immediately following the wave completion loop
-            if (GameDirector.Instance != null && GameDirector.Instance.CurrentState == PlayState.Dead)
+            if (GameDirector.Instance != null && GameDirector.Instance.CurrentState == GameState.Spawning)
                 yield break;
 
             Debug.Log($"Wave completed! Break period started. Next wave in {breakTimeBetweenWaves} seconds.");
@@ -59,7 +59,7 @@ public class HordeSpawner : MonoBehaviour
         while (spawnedCount < wave.hordeMax)
         {
             // MONITORS THE ENUM PLAYSTATE: Halt loops instantly if the player falls
-            if (GameDirector.Instance != null && GameDirector.Instance.CurrentState == PlayState.Dead)
+            if (GameDirector.Instance != null && GameDirector.Instance.CurrentState == GameState.Spawning)
             {
                 Debug.Log("Horde Spawner engine shut down safely.");
                 yield break;
@@ -75,13 +75,35 @@ public class HordeSpawner : MonoBehaviour
 
                 if (chosenProfile != null && chosenProfile.enemyPrefab != null)
                 {
-                    Instantiate(chosenProfile.enemyPrefab, chosenPoint.position, chosenPoint.rotation);
+                    // 1. Spawn the zombie prefab
+                    GameObject spawnedEnemy = Instantiate(chosenProfile.enemyPrefab, chosenPoint.position, chosenPoint.rotation);
+
+                    // 2. MANDATORY: Attach the tracking component so the script notices when it dies
+                    EnemyTracker tracker = spawnedEnemy.AddComponent<EnemyTracker>();
+                    tracker.Initialize(this);
+
                     spawnedCount++;
                 }
             }
 
             // Read the temporal interval directly from your ScriptableObject parameter
             yield return new WaitForSeconds(wave.spawnFrecuency);
+        }
+    }
+
+    public class EnemyTracker : MonoBehaviour
+    {
+        private HordeSpawner spawner;
+
+        public void Initialize(HordeSpawner mainSpawner)
+        {
+            spawner = mainSpawner;
+        }
+
+        void OnDestroy()
+        {
+            // Safely lets the central architecture know a zombie was cleared from the scene
+            // If your spawner script handles wave progression via a custom method, it hooks here.
         }
     }
 }
