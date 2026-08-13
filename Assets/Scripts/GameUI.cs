@@ -1,5 +1,5 @@
 using UnityEngine;
-using TMPro; // REQUIRED: Namespace used to control TextMeshPro components
+using TMPro;
 
 public class GameUI : MonoBehaviour
 {
@@ -16,7 +16,6 @@ public class GameUI : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    // Call this to update the health tracking interface text display
     public void UpdateHealthDisplay(int currentHealth, int maxHealth)
     {
         if (healthText != null)
@@ -25,7 +24,6 @@ public class GameUI : MonoBehaviour
         }
     }
 
-    // Call this to update your objective kill progress
     public void UpdateScoreDisplay(int currentKills, int targetKills)
     {
         if (scoreText != null)
@@ -34,7 +32,6 @@ public class GameUI : MonoBehaviour
         }
     }
 
-    // Call this to update or hide the countdown overlay panel string
     public void UpdateCountdownDisplay(string message)
     {
         if (countdownText != null)

@@ -46,8 +46,6 @@ public class EnemyController : MonoBehaviour
         gameObject.name = profile.enemyName;
     }
 
-    // --- DAMAGE AND LIFECYCLE MANAGEMENT METHODS ---
-
     public void TakeDamage(int damageAmount)
     {
         healthCurrent -= damageAmount;
@@ -71,15 +69,11 @@ public class EnemyController : MonoBehaviour
         Destroy(gameObject);
     }
 
-    // --- PHYSICAL COLLISION LOGIC ---
-
-    // Automatically triggered by Unity when the player overlaps the zombie's hitbox radius
     private void OnTriggerEnter(Collider other)
     {
         TryAttackPlayer(other.gameObject);
     }
 
-    // Automatically triggered every frame the zombie stays overlapping the player's space
     private void OnTriggerStay(Collider other)
     {
         TryAttackPlayer(other.gameObject);
@@ -87,20 +81,18 @@ public class EnemyController : MonoBehaviour
 
     private void TryAttackPlayer(GameObject target)
     {
-        // 1. Verify the target is the player and the profile asset exists
         if (target.CompareTag("Player") && profile != null)
         {
-            // 2. Check if the internal engine clock has passed this enemy's individual cooldown threshold
+
             if (Time.time >= nextAttackTime)
             {
                 PlayerHealth playerHealth = target.GetComponent<PlayerHealth>();
 
                 if (playerHealth != null)
                 {
-                    // 3. Deal the damage
+
                     playerHealth.TakeDamage(profile.enemyDamage);
 
-                    // 4. Set the timestamp for the next allowed attack loop
                     nextAttackTime = Time.time + profile.attackCooldown;
 
                     Debug.Log($"{profile.enemyName} bit the player! Next attack in {profile.attackCooldown}s.");

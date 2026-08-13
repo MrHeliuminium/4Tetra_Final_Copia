@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "EnemyProfile", menuName = "Scriptable Objects/EnemyProfile")]
-public class EnemyProfile : ScriptableObject //Se declaran los enemigos y sus estadisticas.
+public class EnemyProfile : ScriptableObject 
 {
     public string enemyName;
     public EnemyType enemyType;

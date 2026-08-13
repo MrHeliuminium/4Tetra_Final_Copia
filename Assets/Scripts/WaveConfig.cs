@@ -5,12 +5,12 @@ using UnityEngine;
 public class WaveConfig : ScriptableObject
 {
     public string waveName = "Horde Wave";
-    public int hordeMax;              // Total enemies to spawn
-    public float spawnFrecuency = 1f;  // Changed to float for precise sub-second timings (e.g., 0.5s)
+    public int hordeMax;
+    public float spawnFrecuency = 1f;
     public HordeDifficulty difficulty;
 
     [Header("Enemy Pool For This Wave")]
-    public List<EnemyProfile> allowedEnemies; // Drag your profiles here
+    public List<EnemyProfile> allowedEnemies;
 }
 
 public enum HordeDifficulty

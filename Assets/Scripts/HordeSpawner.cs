@@ -6,7 +6,6 @@ using UnityEngine.Playables;
 public class HordeSpawner : MonoBehaviour
 {
     [Header("Wave Schedule")]
-    // Drag your physical WaveConfig ScriptableObject asset files directly into this list
     public List<WaveConfig> activeWavesList;
     public float breakTimeBetweenWaves = 8f;
 
@@ -21,7 +20,6 @@ public class HordeSpawner : MonoBehaviour
             return;
         }
 
-        // Initiate the master timeline loop coroutine
         StartCoroutine(MasterWaveTimelineRoutine());
     }
 
@@ -29,19 +27,15 @@ public class HordeSpawner : MonoBehaviour
     {
         for (int i = 0; i < activeWavesList.Count; i++)
         {
-            // STATE CHECK: Halt completely if player died during the wave break time
             if (GameDirector.Instance != null && GameDirector.Instance.CurrentState == GameState.Spawning)
                 yield break;
 
             WaveConfig currentWaveAsset = activeWavesList[i];
 
-            // Format log to output your Enum difficulty colorfully
             Debug.Log($"<color=orange>INCOMING HORDE: {currentWaveAsset.waveName} ({currentWaveAsset.difficulty})</color>");
 
-            // Execute the individual spawning cycle using your asset parameters
             yield return StartCoroutine(SpawnActiveWaveRoutine(currentWaveAsset));
 
-            // State check immediately following the wave completion loop
             if (GameDirector.Instance != null && GameDirector.Instance.CurrentState == GameState.Spawning)
                 yield break;
 
@@ -58,27 +52,22 @@ public class HordeSpawner : MonoBehaviour
 
         while (spawnedCount < wave.hordeMax)
         {
-            // MONITORS THE ENUM PLAYSTATE: Halt loops instantly if the player falls
             if (GameDirector.Instance != null && GameDirector.Instance.CurrentState == GameState.Spawning)
             {
                 Debug.Log("Horde Spawner engine shut down safely.");
                 yield break;
             }
 
-            // Pick a random location from the layout array
             Transform chosenPoint = spawnPoints[Random.Range(0, spawnPoints.Length)];
 
-            // Pick a random enemy from the pool inside your WaveConfig asset file
             if (wave.allowedEnemies != null && wave.allowedEnemies.Count > 0)
             {
                 EnemyProfile chosenProfile = wave.allowedEnemies[Random.Range(0, wave.allowedEnemies.Count)];
 
                 if (chosenProfile != null && chosenProfile.enemyPrefab != null)
                 {
-                    // 1. Spawn the zombie prefab
                     GameObject spawnedEnemy = Instantiate(chosenProfile.enemyPrefab, chosenPoint.position, chosenPoint.rotation);
 
-                    // 2. MANDATORY: Attach the tracking component so the script notices when it dies
                     EnemyTracker tracker = spawnedEnemy.AddComponent<EnemyTracker>();
                     tracker.Initialize(this);
 
@@ -86,7 +75,6 @@ public class HordeSpawner : MonoBehaviour
                 }
             }
 
-            // Read the temporal interval directly from your ScriptableObject parameter
             yield return new WaitForSeconds(wave.spawnFrecuency);
         }
     }
@@ -102,8 +90,7 @@ public class HordeSpawner : MonoBehaviour
 
         void OnDestroy()
         {
-            // Safely lets the central architecture know a zombie was cleared from the scene
-            // If your spawner script handles wave progression via a custom method, it hooks here.
+
         }
     }
 }

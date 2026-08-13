@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-// MANDATORY: This namespace allows us to interact with Unity's scene loading systems
+
 using UnityEngine.SceneManagement;
 
 public enum GameState
@@ -25,12 +25,10 @@ public class GameDirector : MonoBehaviour
 
     private void Awake()
     {
-        // Setup Singleton architecture safely
+
         if (Instance == null)
         {
             Instance = this;
-            // DONT destroy this object on scene reload if you want it to persist,
-            // but since we want a complete fresh reset of ALL data, we let it reload naturally.
         }
         else
         {
@@ -42,7 +40,6 @@ public class GameDirector : MonoBehaviour
     {
         Debug.Log($"<color=cyan>[STATE START]: Initialized Game state to {CurrentState}</color>");
 
-        // Initial draw ticks on frame one layout entry
         if (GameUI.Instance != null)
         {
             GameUI.Instance.UpdateScoreDisplay(totalEnemiesKilled, enemiesKilledToWin);
@@ -74,7 +71,6 @@ public class GameDirector : MonoBehaviour
 
         totalEnemiesKilled++;
 
-        // UPDATE SCORE TEXT ON THE CANVAS SCREEN
         if (GameUI.Instance != null) GameUI.Instance.UpdateScoreDisplay(totalEnemiesKilled, enemiesKilledToWin);
 
         if (totalEnemiesKilled >= enemiesKilledToWin)
@@ -109,7 +105,7 @@ public class GameDirector : MonoBehaviour
             case GameState.Spawning:
                 totalEnemiesKilled = 0;
                 Time.timeScale = 1f;
-                if (GameUI.Instance != null) GameUI.Instance.UpdateCountdownDisplay(""); // Hide text
+                if (GameUI.Instance != null) GameUI.Instance.UpdateCountdownDisplay("");
                 break;
 
             case GameState.Waiting:
@@ -138,7 +134,6 @@ public class GameDirector : MonoBehaviour
         }
     }
 
-    // --- COROUTINE COUNTDOWN & FULL SCENE RELOAD ---
     private IEnumerator ResetWithCountdownRoutine()
     {
         isCountingDown = true;
@@ -146,7 +141,6 @@ public class GameDirector : MonoBehaviour
         int countdownSeconds = 3;
         while (countdownSeconds > 0)
         {
-            // RENDERS THE TEMPORAL SECOND TICK TO THE USER SCREEN CANVAS
             if (GameUI.Instance != null)
                 GameUI.Instance.UpdateCountdownDisplay($"Restarting in:\n<size=80>{countdownSeconds}</size>");
 

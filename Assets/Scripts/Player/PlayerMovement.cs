@@ -24,33 +24,23 @@ public class PlayerMovement : MonoBehaviour
 
     void MovePlayer()
     {
-        // Read input from WASD or Arrow Keys (-1 to 1)
         float moveX = Input.GetAxis("Horizontal");
         float moveZ = Input.GetAxis("Vertical");
-
-        // Create a movement vector relative to world space directions
         Vector3 moveDirection = new Vector3(moveX, 0f, moveZ);
 
-        // Normalize vector so diagonal movement isn't faster
         if (moveDirection.magnitude > 1f)
         {
             moveDirection.Normalize();
         }
 
-        // Apply movement over time adjusted by frame rate
         Vector3 finalVelocity = moveDirection * moveSpeed * Time.deltaTime;
-        finalVelocity.y = 0f; // Force Y to remain strictly zero
+        finalVelocity.y = 0f;
 
         characterController.Move(finalVelocity);
 
-        // --- NEW: ROTATE PLAYER TOWARDS MOVEMENT DIRECTION ---
-        // Only rotate if the player is actively pressing a movement key
         if (moveDirection != Vector3.zero)
         {
-            // Calculate the target rotation based on the direction vector
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
-
-            // Smoothly interpolate from current rotation to target rotation over time
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
         }
     }
